@@ -1,0 +1,84 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music UI</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+  <div class="sidebar">
+  <h2 class="logo">🎧 MusicApp</h2>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showCreate()"> <span>Create</span></button>
+    <button class="nav-btn" onclick="scrollToSection('home')"> <span>Home</span></button>
+    <button class="nav-btn" onclick="scrollToSection('categories')"> <span>Categories</span></button>
+    <button class="nav-btn" onclick="scrollToSection('playlists')"> <span>Playlists</span></button>
+  </div>
+</div>
+
+  <div class="main" id="mainPage">
+
+    <div id="home" class="section">
+      <h1>Home</h1>
+      <div class="carousel" id="carousel"></div>
+    </div>
+
+    <div class="section" id="categories">
+      <h2>Categories</h2>
+      <div class="albums" id="categoriesList"></div>
+    </div>
+
+    <div class="section" id="playlists">
+      <h2>Playlists</h2>
+      <div class="albums" id="playlistList"></div>
+    </div>
+
+  </div>
+
+  <div class="main" id="createPage" style="display:none;">
+    <h1>Create / Edit Album</h1>  
+
+    <div class="create-form">
+      <input id="albumName" placeholder="Album name">
+      <input id="albumImage" placeholder="Image URL">
+      <button onclick="createOrUpdateAlbum()">Create</button>
+    </div>
+
+    <h2>Add Song</h2>
+
+    <div class="create-form">
+      <select id="albumSelect"></select>
+      <input id="songTitle" placeholder="Song title">
+      <input id="songFile" placeholder="music/song.mp3">
+      <button onclick="addSongFromInput()">Add Song</button>
+    </div>
+
+  </div>
+
+  <div class="player">
+  
+  <div class="player-left">
+    <img id="playerImage" src="" alt="cover">
+    <div class="track-info">
+      <div id="nowPlaying">Nothing playing</div>
+      <div id="time">0:00 / 0:00</div>
+    </div>
+  </div>
+
+  <div class="player-center">
+    <div class="controls">
+      <button onclick="prevSong()">⏮</button>
+      <button id="playBtn" onclick="playPause()">▶</button>
+      <button onclick="nextSong()">⏭</button>
+    </div>
+    <input type="range" id="progress" value="0">
+  </div>
+
+</div>
+
+  <script src="script.js"></script>
+  </body>
+  </html>
